@@ -1,0 +1,150 @@
+/* ============================================
+   KavachPay Design Tokens
+   Rural-first banking cybersecurity framework
+   ============================================ */
+
+:root {
+  /* ── Primary (Banking Green) ── */
+  --primary-50: #E8F5E9;
+  --primary-100: #C8E6C9;
+  --primary-200: #A5D6A7;
+  --primary-300: #81C784;
+  --primary-400: #66BB6A;
+  --primary-500: #4CAF50;
+  --primary-600: #43A047;
+  --primary-700: #388E3C;
+  --primary-800: #2E7D32;
+  --primary-900: #1B5E20;
+
+  /* ── Amber (Warnings) ── */
+  --amber-50: #FFF8E1;
+  --amber-100: #FFECB3;
+  --amber-300: #FFD54F;
+  --amber-500: #FFC107;
+  --amber-700: #FFA000;
+  --amber-900: #FF6F00;
+
+  /* ── Red (Danger/Fraud) ── */
+  --red-50: #FFEBEE;
+  --red-100: #FFCDD2;
+  --red-300: #E57373;
+  --red-500: #F44336;
+  --red-700: #D32F2F;
+  --red-800: #C62828;
+  --red-900: #B71C1C;
+
+  /* ── Blue (Accent/Actions) ── */
+  --blue-50: #E3F2FD;
+  --blue-100: #BBDEFB;
+  --blue-500: #2196F3;
+  --blue-700: #1976D2;
+
+  /* ── Neutrals ── */
+  --gray-50: #FAFAFA;
+  --gray-100: #F5F5F5;
+  --gray-200: #EEEEEE;
+  --gray-300: #E0E0E0;
+  --gray-400: #BDBDBD;
+  --gray-500: #9E9E9E;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+
+  /* ── Semantic Colors ── */
+  --bg-app: #F0F4F8;
+  --bg-card: #FFFFFF;
+  --bg-header: linear-gradient(135deg, #1B5E20 0%, #2E7D32 50%, #388E3C 100%);
+  --text-primary: #1A1A2E;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --text-on-primary: #FFFFFF;
+  --border-color: #E2E8F0;
+  --divider: #F1F5F9;
+
+  /* ── Risk Indicators ── */
+  --risk-safe: #4CAF50;
+  --risk-warning: #FF9800;
+  --risk-danger: #F44336;
+  --risk-safe-bg: #E8F5E9;
+  --risk-warning-bg: #FFF3E0;
+  --risk-danger-bg: #FFEBEE;
+
+  /* ── Typography ── */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  /* ── Spacing Scale ── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ── Border Radius ── */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.1);
+
+  /* ── Transitions ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 250ms var(--ease-out);
+  --transition-slow: 350ms var(--ease-out);
+  --transition-spring: 500ms var(--ease-spring);
+
+  /* ── Z-Index Scale ── */
+  --z-base: 1;
+  --z-header: 100;
+  --z-nav: 100;
+  --z-modal-backdrop: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+  --z-demo: 500;
+
+  /* ── Layout ── */
+  --header-height: 60px;
+  --nav-height: 68px;
+  --max-width: 420px;
+}

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1B5E20">
+  <meta name="description" content="KavachPay — Lightweight cybersecurity framework for rural digital banking. Fraud detection, secure authentication, encrypted transactions.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>KavachPay — Secure Rural Banking</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/components2.css">
+  <link rel="stylesheet" href="css/components3.css">
+</head>
+<body>
+
+<div id="app-container">
+
+  <!-- ═══════════ SPLASH SCREEN ═══════════ -->
+  <div id="screen-splash" class="screen screen-splash">
+    <div class="splash-logo splash-shield">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 10 L100 30 L100 60 C100 85 80 105 60 115 C40 105 20 85 20 60 L20 30 Z" fill="rgba(255,255,255,0.15)" stroke="white" stroke-width="2.5"/>
+        <path d="M60 25 L88 40 L88 60 C88 80 72 95 60 103 C48 95 32 80 32 60 L32 40 Z" fill="rgba(255,255,255,0.1)"/>
+        <text x="60" y="72" text-anchor="middle" fill="white" font-size="36" font-family="serif">₹</text>
+        <circle cx="60" cy="60" r="3" fill="#4CAF50"/>
+        <path d="M48 55 L56 63 L74 45" stroke="#4CAF50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+      </svg>
+    </div>
+    <div class="splash-title">KavachPay</div>
+    <div class="splash-tagline" data-i18n="tagline">Securing Your Transactions</div>
+    <div class="splash-progress-container">
+      <div class="splash-progress-bar"></div>
+    </div>
+    <div class="splash-dots">
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PIN SETUP SCREEN ═══════════ -->
+  <div id="screen-pin-setup" class="screen screen-pin">
+    <div class="pin-header">
+      <div class="pin-avatar">🛡️</div>
+      <div class="pin-title" id="pin-setup-title" data-i18n="createPin">Create Your PIN</div>
+      <div class="pin-subtitle" id="pin-setup-subtitle"></div>
+      <div class="pin-error" id="pin-setup-error"></div>
+    </div>
+    <div class="pin-dots" id="pin-setup-dots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-keypad">
+      <button class="pin-key" data-key="1">1</button>
+      <button class="pin-key" data-key="2">2</button>
+      <button class="pin-key" data-key="3">3</button>
+      <button class="pin-key" data-key="4">4</button>
+      <button class="pin-key" data-key="5">5</button>
+      <button class="pin-key" data-key="6">6</button>
+      <button class="pin-key" data-key="7">7</button>
+      <button class="pin-key" data-key="8">8</button>
+      <button class="pin-key" data-key="9">9</button>
+      <button class="pin-key pin-key-empty"></button>
+      <button class="pin-key" data-key="0">0</button>
+      <button class="pin-key pin-key-backspace" data-key="backspace">⌫</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ PIN LOGIN SCREEN ═══════════ -->
+  <div id="screen-pin-login" class="screen screen-pin">
+    <div class="pin-header">
+      <div class="pin-avatar">👤</div>
+      <div class="pin-title" data-i18n="welcomeBack">Welcome Back</div>
+      <div class="pin-subtitle" data-i18n="enterPin">Enter Your PIN</div>
+      <div class="pin-error" id="pin-login-error"></div>
+    </div>
+    <div class="pin-dots" id="pin-login-dots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-keypad">
+      <button class="pin-key" data-key="1">1</button>
+      <button class="pin-key" data-key="2">2</button>
+      <button class="pin-key" data-key="3">3</button>
+      <button class="pin-key" data-key="4">4</button>
+      <button class="pin-key" data-key="5">5</button>
+      <button class="pin-key" data-key="6">6</button>
+      <button class="pin-key" data-key="7">7</button>
+      <button class="pin-key" data-key="8">8</button>
+      <button class="pin-key" data-key="9">9</button>
+      <button class="pin-key pin-key-forgot" data-key="forgot">Forgot PIN?</button>
+      <button class="pin-key" data-key="0">0</button>
+      <button class="pin-key pin-key-backspace" data-key="backspace">⌫</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ OTP SCREEN ═══════════ -->
+  <div id="screen-otp" class="screen screen-otp">
+    <div class="otp-icon">📱</div>
+    <div class="otp-title" data-i18n="otpTitle">Verify OTP</div>
+    <div class="otp-subtitle" data-i18n="otpSent">We sent a code to your phone</div>
+    <div class="otp-inputs">
+      <input class="otp-digit" type="tel" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+      <input class="otp-digit" type="tel" maxlength="1" inputmode="numeric">
+      <input class="otp-digit" type="tel" maxlength="1" inputmode="numeric">
+      <input class="otp-digit" type="tel" maxlength="1" inputmode="numeric">
+      <input class="otp-digit" type="tel" maxlength="1" inputmode="numeric">
+      <input class="otp-digit" type="tel" maxlength="1" inputmode="numeric">
+    </div>
+    <div class="otp-error" id="otp-error"></div>
+    <div class="otp-timer">
+      <span id="otp-timer-text">60s</span>
+      <div class="otp-timer-bar"><div class="otp-timer-fill" id="otp-timer-fill" style="width:100%"></div></div>
+    </div>
+    <button class="btn btn-primary btn-block" id="otp-verify-btn" disabled data-i18n="verifyBtn">Verify</button>
+    <button class="otp-resend" id="otp-resend-btn" disabled data-i18n="resendOtp">Resend OTP</button>
+  </div>
+
+  <!-- ═══════════ MAIN APP SCREEN ═══════════ -->
+  <div id="screen-main" class="screen screen-main">
+
+    <!-- ── Dashboard Tab ── -->
+    <div id="tab-dashboard" class="tab-content active stagger-children">
+      <div class="balance-card">
+        <div class="balance-label">🔒 <span data-i18n="totalBalance">Total Balance</span></div>
+        <div class="balance-amount" id="balance-amount">₹ 45,750</div>
+        <button class="balance-toggle" id="balance-toggle">🙈 <span data-i18n="hideBalance">Hide</span></button>
+        <div class="balance-account" id="balance-account">State Bank of India ••••4521</div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title" data-i18n="quickActions">Quick Actions</div>
+      </div>
+      <div class="quick-actions">
+        <button class="action-btn" onclick="App.showTab('send')">
+          <div class="action-icon send">💸</div>
+          <div class="action-label" data-i18n="sendMoney">Send</div>
+        </button>
+        <button class="action-btn">
+          <div class="action-icon receive">📥</div>
+          <div class="action-label" data-i18n="receiveMoney">Receive</div>
+        </button>
+        <button class="action-btn">
+          <div class="action-icon history">📋</div>
+          <div class="action-label" data-i18n="history">History</div>
+        </button>
+        <button class="action-btn">
+          <div class="action-icon scan">📷</div>
+          <div class="action-label" data-i18n="scanQr">Scan QR</div>
+        </button>
+      </div>
+
+      <div class="security-card">
+        <div class="security-header">
+          <div class="security-title" data-i18n="securityStatus">Security Status</div>
+          <div class="security-badge">🛡️ <span data-i18n="protected">Protected</span></div>
+        </div>
+        <div class="security-stats">
+          <div class="security-stat">
+            <div class="stat-value" id="stat-blocked">1</div>
+            <div class="stat-label" data-i18n="fraudsBlocked">Frauds Blocked</div>
+          </div>
+          <div class="security-stat">
+            <div class="stat-value" id="stat-total">10</div>
+            <div class="stat-label" data-i18n="totalTransactions">Total Txns</div>
+          </div>
+          <div class="security-stat">
+            <div class="stat-value" id="stat-safe-pct">90%</div>
+            <div class="stat-label" data-i18n="riskScore">Safe Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title" data-i18n="recentTransactions">Recent Transactions</div>
+        <button class="section-action" data-i18n="viewAll">View All</button>
+      </div>
+      <div class="transaction-list" id="tx-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- ── Send Money Tab ── -->
+    <div id="tab-send" class="tab-content">
+      <div class="section-header">
+        <div class="section-title" data-i18n="sendMoneyTitle">Send Money</div>
+      </div>
+
+      <div class="send-form">
+        <div class="form-group">
+          <label class="form-label" data-i18n="recipient">Recipient</label>
+          <input class="form-input" type="text" id="send-recipient" placeholder="Name or Phone Number" data-i18n-placeholder="recipientPlaceholder">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="amount">Amount</label>
+          <div class="amount-input-wrapper">
+            <span class="amount-prefix">₹</span>
+            <input class="form-input amount-input" type="number" id="send-amount" placeholder="0" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="note">Note (Optional)</label>
+          <input class="form-input" type="text" id="send-note" placeholder="What's this for?" data-i18n-placeholder="notePlaceholder">
+        </div>
+
+        <div class="risk-assessment" id="risk-assessment">
+          <div class="risk-assessment-header">
+            <div class="risk-assessment-title">🔍 <span data-i18n="liveRiskAssessment">Live Risk Assessment</span></div>
+          </div>
+          <div class="risk-gauge">
+            <div class="risk-gauge-circle">
+              <svg class="risk-gauge-svg" viewBox="0 0 100 100">
+                <circle class="risk-gauge-bg" cx="50" cy="50" r="45"/>
+                <circle class="risk-gauge-fill" id="risk-gauge-fill" cx="50" cy="50" r="45"/>
+              </svg>
+              <div class="risk-gauge-value" id="risk-gauge-value" style="color:var(--risk-safe)">0</div>
+              <div class="risk-gauge-label" id="risk-gauge-label" style="color:var(--risk-safe)" data-i18n="riskSafe">Safe</div>
+            </div>
+          </div>
+          <div class="section-title" style="font-size:var(--text-sm);margin-bottom:var(--space-2)" data-i18n="riskFactors">Risk Factors</div>
+          <div class="risk-factors" id="risk-factors">
+            <div class="risk-factor safe"><span class="risk-factor-icon">✅</span><span class="risk-factor-text" data-i18n="lowRiskDesc">Transaction appears normal</span></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="send-btn" data-i18n="sendNow">Send Now</button>
+      </div>
+    </div>
+
+    <!-- ── Security Center Tab ── -->
+    <div id="tab-security" class="tab-content">
+      <div class="section-header">
+        <div class="section-title" data-i18n="securityCenter">Security Center</div>
+      </div>
+
+      <div class="security-score-card">
+        <div class="section-title" style="margin-bottom:var(--space-3)" data-i18n="overallSecurity">Overall Security Score</div>
+        <div class="security-score-circle">
+          <svg viewBox="0 0 160 160" width="140" height="140">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="var(--gray-200)" stroke-width="10"/>
+            <circle id="security-gauge-fill" cx="80" cy="80" r="70" fill="none" stroke="var(--risk-safe)" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="44"
+              style="transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1.5s ease"/>
+          </svg>
+          <div class="security-score-value">
+            <div class="score-number" id="security-score-num">90</div>
+            <div class="score-label">/100</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="security-breakdown">
+        <div class="breakdown-item">
+          <div class="breakdown-value safe" id="breakdown-safe">9</div>
+          <div class="breakdown-label" data-i18n="safeTransactions">Safe</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-value warning" id="breakdown-flagged">0</div>
+          <div class="breakdown-label" data-i18n="flaggedTransactions">Flagged</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-value danger" id="breakdown-blocked">1</div>
+          <div class="breakdown-label" data-i18n="blockedTransactions">Blocked</div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:var(--space-4)">
+        <div class="section-title" data-i18n="encryptionDemo">Encryption Demo</div>
+      </div>
+      <div class="encryption-card">
+        <div class="form-group">
+          <input class="form-input" type="text" id="encrypt-input" placeholder="Enter text to encrypt" value="Transaction: ₹2,500 to Priya Sharma">
+          <button class="btn btn-primary" id="encrypt-btn" style="margin-top:var(--space-2)" data-i18n="encrypt">🔐 Encrypt</button>
+        </div>
+        <div class="encryption-stage">
+          <div class="encryption-label">📝 <span data-i18n="plaintext">Plaintext</span></div>
+          <div class="encryption-text plain" id="enc-plain">—</div>
+        </div>
+        <div class="encryption-arrow">🔒 ↓</div>
+        <div class="encryption-stage">
+          <div class="encryption-label">🔐 <span data-i18n="encrypted">Encrypted</span></div>
+          <div class="encryption-text cipher" id="enc-cipher">—</div>
+        </div>
+        <div class="encryption-arrow">🔓 ↓</div>
+        <div class="encryption-stage">
+          <div class="encryption-label">✅ <span data-i18n="decrypted">Decrypted</span></div>
+          <div class="encryption-text decrypted" id="enc-decrypted">—</div>
+        </div>
+        <div class="encryption-meta" id="enc-meta"></div>
+      </div>
+
+      <div class="section-header" style="margin-top:var(--space-4)">
+        <div class="section-title" data-i18n="recentAlerts">Recent Alerts</div>
+      </div>
+      <div class="alert-list" id="alert-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- ── Settings Tab ── -->
+    <div id="tab-settings" class="tab-content">
+      <div class="section-header">
+        <div class="section-title" data-i18n="settings">Settings</div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-item">
+          <div class="settings-left">
+            <span class="settings-icon">🌐</span>
+            <span class="settings-label" data-i18n="language">Language</span>
+          </div>
+          <div class="lang-selector">
+            <button class="lang-option active" id="lang-en">EN</button>
+            <button class="lang-option" id="lang-hi">हिं</button>
+          </div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-left">
+            <span class="settings-icon">🔑</span>
+            <span class="settings-label" data-i18n="changePin">Change PIN</span>
+          </div>
+          <span class="settings-value">›</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-left">
+            <span class="settings-icon">💰</span>
+            <span class="settings-label" data-i18n="transactionLimit">Daily Limit</span>
+          </div>
+          <span class="settings-value">₹50,000</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-left">
+            <span class="settings-icon">👆</span>
+            <span class="settings-label" data-i18n="biometric">Biometric</span>
+          </div>
+          <span class="settings-value" data-i18n="comingSoon">Coming Soon</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-left">
+            <span class="settings-icon">🔔</span>
+            <span class="settings-label" data-i18n="notifications">Notifications</span>
+          </div>
+          <div class="toggle active"></div>
+        </div>
+      </div>
+
+      <div class="settings-group" style="margin-top:var(--space-4)">
+        <div class="settings-item">
+          <div class="settings-left">
+            <span class="settings-icon">ℹ️</span>
+            <span class="settings-label" data-i18n="about">About KavachPay</span>
+          </div>
+          <span class="settings-value" data-i18n="version">v1.0.0</span>
+        </div>
+      </div>
+
+      <button class="btn btn-logout btn-block" id="settings-logout" style="margin-top:var(--space-4)">
+        🚪 <span data-i18n="logout">Logout</span>
+      </button>
+    </div>
+
+  </div><!-- /screen-main -->
+
+  <!-- ═══════════ APP HEADER ═══════════ -->
+  <header class="app-header" id="app-header" style="display:none">
+    <div class="header-left">
+      <div class="header-avatar">👤</div>
+      <div>
+        <div class="header-greeting" data-i18n="greeting">Namaste</div>
+        <div class="header-name" id="header-name">Rajesh</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="offline-badge" id="offline-badge">📡 <span data-i18n="offline">Offline</span></div>
+      <button class="header-btn">🔔</button>
+    </div>
+  </header>
+
+  <!-- ═══════════ BOTTOM NAV ═══════════ -->
+  <nav class="bottom-nav" id="bottom-nav" style="display:none">
+    <button class="nav-item active" data-tab="dashboard">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label" data-i18n="quickActions">Home</span>
+    </button>
+    <button class="nav-item" data-tab="send">
+      <span class="nav-icon">💸</span>
+      <span class="nav-label" data-i18n="sendMoney">Send</span>
+    </button>
+    <button class="nav-item" data-tab="security">
+      <span class="nav-icon">🛡️</span>
+      <span class="nav-label" data-i18n="securityCenter">Security</span>
+    </button>
+    <button class="nav-item" data-tab="settings">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-label" data-i18n="settings">Settings</span>
+    </button>
+  </nav>
+
+  <!-- ═══════════ DEMO FAB ═══════════ -->
+  <button class="demo-fab" id="demo-fab" style="display:none" title="Demo Controls">🧪</button>
+  <div class="demo-panel" id="demo-panel">
+    <div class="demo-panel-header" data-i18n="demoControls">Demo Controls</div>
+    <button class="demo-btn" id="demo-safe"><span class="demo-btn-icon">✅</span> <span data-i18n="simulateSafe">Safe Transaction</span></button>
+    <button class="demo-btn" id="demo-suspicious"><span class="demo-btn-icon">⚠️</span> <span data-i18n="simulateSuspicious">Suspicious Transaction</span></button>
+    <button class="demo-btn" id="demo-fraud"><span class="demo-btn-icon">🚨</span> <span data-i18n="simulateFraud">Fraud Attack</span></button>
+    <button class="demo-btn" id="demo-offline"><span class="demo-btn-icon">📡</span> <span data-i18n="toggleOffline">Toggle Offline</span></button>
+    <button class="demo-btn" id="demo-encryption"><span class="demo-btn-icon">🔐</span> <span data-i18n="showEncryption">Encryption Demo</span></button>
+    <button class="demo-btn" id="demo-reset"><span class="demo-btn-icon">🔄</span> <span data-i18n="resetDemo">Reset Demo</span></button>
+  </div>
+
+</div><!-- /app-container -->
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- Fraud Alert Modal -->
+<div class="modal-backdrop" id="fraud-modal">
+  <div class="modal fraud-modal">
+    <div class="modal-handle"></div>
+    <div class="fraud-icon">🚨</div>
+    <div class="fraud-title" data-i18n="fraudAlertTitle">⚠️ Fraud Alert</div>
+    <div class="fraud-subtitle" data-i18n="suspiciousActivity">Suspicious activity detected</div>
+    <div class="fraud-score-display" id="fraud-score-value">Risk Score: 75/100</div>
+    <div class="risk-factors" id="fraud-flags"></div>
+    <div class="fraud-timer" id="fraud-timer-value">Auto-blocking in 15s</div>
+    <div class="fraud-actions">
+      <button class="btn btn-danger btn-block" id="fraud-block-btn">🚫 <span data-i18n="blockTransaction">Block Transaction</span></button>
+      <button class="btn btn-outline btn-block" id="fraud-verify-btn">🔓 <span data-i18n="verifyAndProceed">Verify & Proceed</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-backdrop" id="confirm-modal">
+  <div class="modal confirm-modal">
+    <div class="modal-handle"></div>
+    <div class="confirm-icon">⚠️</div>
+    <div class="confirm-title" data-i18n="riskReview">Review Required</div>
+    <div class="confirm-subtitle" data-i18n="mediumRiskDesc">Some anomalies detected in this transaction</div>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" id="confirm-cancel-btn" data-i18n="cancel">Cancel</button>
+      <button class="btn btn-primary" id="confirm-proceed-btn" data-i18n="confirmTransaction">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-backdrop" id="success-modal">
+  <div class="modal success-modal">
+    <div class="modal-handle"></div>
+    <div class="success-icon">✅</div>
+    <div class="success-title" data-i18n="transactionSuccess">Transaction Successful!</div>
+    <div class="success-amount" id="success-amount-val">₹ 500</div>
+    <div class="success-details">
+      <div class="detail-row">
+        <span class="detail-label" data-i18n="to">To</span>
+        <span class="detail-value" id="success-recipient-val">—</span>
+      </div>
+      <div class="detail-row" style="border-bottom:none">
+        <span class="detail-label" data-i18n="verificationCode">Verification Code</span>
+        <span class="detail-value font-mono" id="success-code-val">—</span>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-block" id="success-done-btn" data-i18n="done">Done</button>
+  </div>
+</div>
+
+<!-- Transaction Detail Modal -->
+<div class="modal-backdrop" id="detail-modal">
+  <div class="modal detail-modal">
+    <div class="modal-handle"></div>
+    <div class="detail-status">
+      <div class="detail-status-icon" id="detail-status-icon">✅</div>
+      <div class="detail-amount" id="detail-amount-value">₹ 1,200</div>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label" data-i18n="status">Status</span>
+      <span class="detail-value" id="detail-status-val">Successful</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label" data-i18n="from">From</span>
+      <span class="detail-value" id="detail-from-val">—</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label" data-i18n="to">To</span>
+      <span class="detail-value" id="detail-to-val">—</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label" data-i18n="dateTime">Date & Time</span>
+      <span class="detail-value" id="detail-date-val">—</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label" data-i18n="riskAnalysis">Risk Analysis</span>
+      <span class="detail-value" id="detail-risk-val">—</span>
+    </div>
+    <div class="detail-row" style="border-bottom:none">
+      <span class="detail-label" data-i18n="verificationCode">Verification</span>
+      <span class="detail-value font-mono" id="detail-code-val">—</span>
+    </div>
+    <div class="detail-label" style="margin-top:var(--space-2)" data-i18n="encryptedHash">Encrypted Hash</div>
+    <div class="detail-hash" id="detail-hash-val">—</div>
+    <button class="btn btn-outline btn-block" id="detail-close-btn" style="margin-top:var(--space-4)" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast">
+  <span class="toast-icon">📱</span>
+  <div class="toast-body">
+    <div class="toast-title">OTP</div>
+    <div class="toast-message">123456</div>
+  </div>
+</div>
+
+<!-- Scripts (order matters) -->
+<script src="js/i18n.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/fraud.js"></script>
+<script src="js/transactions.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/app2.js"></script>
+
+</body>
+</html>
